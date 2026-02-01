@@ -1,0 +1,64 @@
+import pandas as pd
+df=pd.read_csv("raw_sales_data.csv")
+
+df=df.head()
+df=df.info()
+df=df.shape()
+print(df.isna().sum())
+
+1️⃣ Python Environment & Pandas Setup
+You learned why ImportError: No module named pandas happens:
+You were running your script with system Python (/usr/bin/python) → no libraries installed
+Your Anaconda Python (/Users/liligre/anaconda3/bin/python) has pandas installed ✅
+You learned how to check which Python is running:
+which python
+which python3
+which pip
+You learned how to run your script with the correct Python:
+python3 /path/to/python_data_cleanup.py
+# or
+/Users/liligre/anaconda3/bin/python /path/to/python_data_cleanup.py
+You learned the importance of VS Code kernel selection:
+Python: Select Interpreter → choose Anaconda Python
+Notebook kernel must match Anaconda Python
+2️⃣ Working with CSVs in Python
+Learned the basic workflow with pandas:
+import pandas as pd
+
+# Load CSV
+df = pd.read_csv("raw_sales_data.csv")
+
+# Check size
+df.shape
+
+# Preview first rows
+df.head()
+
+# Inspect column info
+df.info()
+
+# Check missing values
+df.isna().sum()
+Key points:
+df.shape → rows and columns
+df.head() → first few rows
+df.info() → data types & non-null counts
+df.isna().sum() → see missing data per column
+3️⃣ Cleaning & Preprocessing (conceptual)
+How to handle missing values:
+Numeric columns → fill with mean, median, or 0 (df['Quantity'].fillna(0))
+Text columns → drop rows if missing (df.dropna(subset=['CustomerName']))
+Check for duplicates → remove if necessary (df.drop_duplicates())
+Understanding why step-by-step cleaning is important for outlier detection
+4️⃣ VS Code Specific Lessons
+SQL extension logs are normal and can be ignored
+Terminal vs notebook environment:
+Terminal commands (pip install) cannot be run inside Python shell (>>>)
+Notebook cells keep your code and outputs saved, unlike terminal sessions
+Using Jupyter Notebook / VS Code Interactive is faster and safer for practice
+✅ Next Steps for Outlier Practice
+Set up a notebook with Anaconda Python kernel
+Load your CSV and inspect data (df.head(), df.info(), df.isna().sum())
+Start cleaning missing data and handling duplicates
+Move to detecting outliers (IQR, Z-score, or visual with boxplots)
+Save everything in the notebook → all your practice is kept and organized
